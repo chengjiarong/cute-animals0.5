@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐾 小动物乐园</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="clouds"></div>
+  <div class="page">
+    <header class="header">
+      <h1 class="title">🐾 小动物乐园</h1>
+      <p class="subtitle">点一点，选一只你喜欢的小可爱吧～</p>
+    </header>
+
+    <section class="animals-grid" id="animalsGrid">
+      <!-- 动物卡片由 JS 生成 -->
+    </section>
+
+    <section class="selected-area" id="selectedArea">
+      <h2 class="selected-title">✨ 你选中的小可爱</h2>
+      <div class="selected-display" id="selectedDisplay">
+        <p class="placeholder">还没有选中任何小动物哦</p>
+      </div>
+    </section>
+
+    <section class="games-section">
+      <h2 class="games-title">🎮 趣味小游戏</h2>
+      <div class="game-tabs">
+        <button type="button" class="game-tab active" data-game="guess">🐾 猜动物</button>
+        <button type="button" class="game-tab" data-game="memory">🃏 记忆翻牌</button>
+        <button type="button" class="game-tab" data-game="tap">👆 点一点</button>
+        <button type="button" class="game-tab" data-game="find">🔍 找不同</button>
+      </div>
+
+      <div class="game-panel active" id="gameGuess">
+        <div class="game-inner">
+          <p class="game-hint">看看 emoji，猜猜是哪种小动物～</p>
+          <div class="guess-emoji" id="guessEmoji">🐱</div>
+          <div class="guess-options" id="guessOptions"></div>
+          <div class="game-scores">
+            <span class="game-score"><span>得分</span> <strong id="guessScore">0</strong></span>
+            <span class="game-score game-lives">❤️ 剩余机会 <strong id="guessLives">3</strong></span>
+          </div>
+          <button type="button" class="btn-cute" id="guessNext">下一题</button>
+        </div>
+      </div>
+
+      <div class="game-panel" id="gameMemory">
+        <div class="game-inner">
+          <p class="game-hint">翻开卡片，找到相同的小动物配对吧～</p>
+          <div class="memory-board" id="memoryBoard"></div>
+          <div class="game-scores">
+            <span class="game-score"><span>步数</span> <strong id="memoryMoves">0</strong></span>
+            <span class="game-score game-lives">❤️ 剩余机会 <strong id="memoryLives">5</strong></span>
+          </div>
+          <button type="button" class="btn-cute" id="memoryRestart">再来一局</button>
+        </div>
+      </div>
+
+      <div class="game-panel" id="gameTap">
+        <div class="game-inner">
+          <p class="game-hint">只点目标 +10，没点到目标（点错动物或💣）都扣分～</p>
+          <div class="tap-target" id="tapTarget">点「开始」后这里会冒出多种小动物和炸弹</div>
+          <div class="tap-goal" id="tapGoal"></div>
+          <div class="game-scores">
+            <span class="game-score"><span>得分</span> <strong id="tapScore">0</strong></span>
+            <span class="game-score"><span>剩余</span> <strong id="tapTimer">10</strong> 秒</span>
+          </div>
+          <button type="button" class="btn-cute" id="tapStart">开始游戏</button>
+        </div>
+      </div>
+
+      <div class="game-panel" id="gameFind">
+        <div class="game-inner">
+          <p class="game-hint">超级地狱：四百个里只有一个不一样，找出它～</p>
+          <div class="find-mode-btns">
+            <button type="button" class="btn-cute find-mode-btn active" data-mode="animal">🐾 动物找不同</button>
+            <button type="button" class="btn-cute find-mode-btn" data-mode="face">😀 表情找不同</button>
+          </div>
+          <div class="find-grid find-grid-hell" id="findGrid"></div>
+          <div class="game-scores">
+            <span class="game-score"><span>得分</span> <strong id="findScore">0</strong></span>
+            <span class="game-score game-lives">❤️ 剩余机会 <strong id="findLives">3</strong></span>
+          </div>
+          <button type="button" class="btn-cute" id="findNext">下一题</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
